@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { decrementar, incrementar } from "./store/contador";
 import { close, open } from "./store/modal";
 import { useState } from "react";
-import { fetchAsyncToken } from "./store/login";
+import { loginAsync } from "./store/login";
 
 function App() {
   const [username, setUsername] = useState("");
@@ -14,7 +14,7 @@ function App() {
   function onSubmit(e) {
     e.preventDefault();
     // dispatch(login({ username, password }));
-    dispatch(fetchAsyncToken({ username, password }));
+    dispatch(loginAsync({ username, password }));
   }
 
   console.log(state);

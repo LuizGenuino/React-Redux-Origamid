@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { combineReducers, createSlice } from "@reduxjs/toolkit";
 import createAsyncSlice from "./helper/createAsyncSlice";
 
 // função adaptada
@@ -16,8 +16,37 @@ const token = createAsyncSlice({
     })
 })
 
+const user = createAsyncSlice({
+    name: 'user',
+    fetchConfig: (payload) => ({
+        url: 'https://dogsapi.origamid.dev/json/api/user',
+        options: {
+            method: 'GET',
+            headers: {
+                Authorization: 'Bearer ' + payload
+            },
+        }
+    })
+})
+
+const reducer = combineReducers({ token: token.reducer, user: user.reducer })
+
 export const fetchAsyncToken = token.asyncAction
-export default token.reducer
+export const fetchAsyncUser = user.asyncAction
+
+export default reducer
+
+export const loginAsync = (user) => async (dispatch) => {
+    try {
+        const { payload } = await dispatch(fetchAsyncToken(user))
+        if (payload?.token) {
+            await dispatch(fetchAsyncUser(payload.token))
+        }
+
+    } catch (error) {
+        console.error(error)
+    }
+}
 
 
 // versão manual
