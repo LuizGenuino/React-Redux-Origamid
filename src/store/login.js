@@ -3,32 +3,53 @@ import { createSlice } from "@reduxjs/toolkit";
 const slice = createSlice({
     name: 'login',
     initialState: {
-        loading: false,
-        data: null,
-        error: null
+        token: {
+            loading: false,
+            data: null,
+            error: null
+        },
+        user: {
+            loading: false,
+            data: null,
+            error: null
+        }
     },
     reducers: {
-        fetchStarted(state) {
-            state.loading = true
+        fetchTokenStarted(state) {
+            state.token.loading = true
         },
-        fetchSuccess(state, action) {
-            state.loading = false;
-            state.data = action.payload;
-            state.error = null
+        fetchTokenSuccess(state, action) {
+            state.token.loading = false;
+            state.token.data = action.payload;
+            state.token.error = null
         },
-        fetchError(state, action) {
-            state.loading = false;
-            state.data = null;
-            state.error = action.payload
+        fetchTokenError(state, action) {
+            state.token.loading = false;
+            state.token.data = null;
+            state.token.error = action.payload
+        },
+
+        fetchUserStarted(state) {
+            state.user.loading = true
+        },
+        fetchUserSuccess(state, action) {
+            state.user.loading = false;
+            state.user.data = action.payload;
+            state.user.error = null
+        },
+        fetchUserError(state, action) {
+            state.user.loading = false;
+            state.user.data = null;
+            state.user.error = action.payload
         }
     }
 })
 
-const { fetchStarted, fetchError, fetchSuccess } = slice.actions
+const { fetchTokenStarted, fetchTokenError, fetchTokenSuccess, fetchUserError, fetchUserStarted, fetchUserSuccess } = slice.actions
 
 export const fetchToken = (user) => async (dispatch) => {
     try {
-        dispatch(fetchStarted())
+        dispatch(fetchTokenStarted())
         const response = await fetch('https://dogsapi.origamid.dev/json/jwt-auth/v1/token', {
             method: 'POST',
             headers: {
@@ -37,10 +58,39 @@ export const fetchToken = (user) => async (dispatch) => {
             body: JSON.stringify(user)
         })
         const data = await response.json()
-        return dispatch(fetchSuccess(data))
+        return dispatch(fetchTokenSuccess(data))
     } catch (error) {
-        return dispatch(fetchError(error.message))
+        return dispatch(fetchTokenError(error.message))
     }
 }
+
+export const fetchUser = (token) => async (dispatch) => {
+    try {
+        dispatch(fetchUserStarted())
+        const response = await fetch('https://dogsapi.origamid.dev/json/api/user', {
+            method: 'GET',
+            headers: {
+                Authorization: 'Bearer ' + token
+            },
+        })
+        const data = await response.json()
+        return dispatch(fetchUserSuccess(data))
+    } catch (error) {
+        return dispatch(fetchUserError(error.message))
+    }
+}
+
+export const login = (user) => async (dispatch) => {
+    try {
+        const { payload } = await dispatch(fetchToken(user))
+        if (payload?.token) {
+            await dispatch(fetchUser(payload.token))
+        }
+
+    } catch (error) {
+        console.error(error)
+    }
+}
+
 
 export default slice.reducer

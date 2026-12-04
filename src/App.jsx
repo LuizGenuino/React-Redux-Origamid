@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { decrementar, incrementar } from "./store/contador";
 import { close, open } from "./store/modal";
 import { useState } from "react";
-import { fetchToken } from "./store/login";
+import { login } from "./store/login";
 
 function App() {
   const [username, setUsername] = useState("");
@@ -13,7 +13,7 @@ function App() {
 
   function onSubmit(e) {
     e.preventDefault();
-    dispatch(fetchToken({ username, password }));
+    dispatch(login({ username, password }));
   }
 
   console.log(state);
