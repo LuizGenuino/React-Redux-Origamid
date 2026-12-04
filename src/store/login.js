@@ -1,5 +1,26 @@
 import { createSlice } from "@reduxjs/toolkit";
+import createAsyncSlice from "./helper/createAsyncSlice";
 
+// função adaptada
+const token = createAsyncSlice({
+    name: 'token',
+    fetchConfig: (payload) => ({
+        url: 'https://dogsapi.origamid.dev/json/jwt-auth/v1/token',
+        options: {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'Application/json'
+            },
+            body: JSON.stringify(payload)
+        }
+    })
+})
+
+export const fetchAsyncToken = token.asyncAction
+export default token.reducer
+
+
+// versão manual
 const slice = createSlice({
     name: 'login',
     initialState: {
@@ -93,4 +114,4 @@ export const login = (user) => async (dispatch) => {
 }
 
 
-export default slice.reducer
+// export default slice.reducer
