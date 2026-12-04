@@ -7,7 +7,6 @@ function App() {
   const dispatch = useDispatch();
 
   console.log(state);
-  console.log(dispatch);
   return (
     <>
       <h1>state? {state.contador.total}</h1>
