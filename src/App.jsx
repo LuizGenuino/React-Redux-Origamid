@@ -1,31 +1,17 @@
-import { useDispatch, useSelector, connect } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { decrementar, incrementar } from "./store/contador";
 
-function App(props) {
-
-    console.log(props)
-
+function App() {
   const state = useSelector((state) => state);
-  console.log(state);
   const dispatch = useDispatch();
+  console.log(state);
   return (
     <>
       <h1>state? {state}</h1>
-      <button onClick={() => dispatch({ type: "INCREMENTAR" })}>Add</button>
-      <p>-----------------</p>
-      <h1>Contador: {props.contador}</h1>
-      <button onClick={() => props.decrementar()}>Add</button>
-
+      <button onClick={() => dispatch(incrementar())}>Add</button>
+      <button onClick={() => dispatch(decrementar())}>reducer</button>
     </>
   );
 }
 
-const mapStateToProps = (state) => {
-    return {contador: state, idade: 12}
-}
-
-const mapDispatchToProps = {
-    incrementar: () => ({ type: "INCREMENTAR" }),
-    decrementar: () => ({ type: "DECREMENTAR" })
-}
-
-export default connect(mapStateToProps, mapDispatchToProps)(App)
+export default App;
