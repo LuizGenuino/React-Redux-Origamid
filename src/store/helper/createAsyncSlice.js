@@ -1,5 +1,13 @@
 import { createSlice } from "@reduxjs/toolkit";
-
+// JSDocs - semelhante a definir um type ou interface no TS, da pra adicionar descrição da função, parametros e etc
+/**
+ * Cria um slice com uma função assincrona
+ * @param {Object} config
+ * @param  {String} config.name
+ * @param  {Object} config.initialState
+ * @param  {Object} config.reducers
+ * @param  {Function} config.fetchConfig
+*/
 const createAsyncSlice = (config) => {
     const slice = createSlice({
         name: config.name,
