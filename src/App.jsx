@@ -1,10 +1,20 @@
 import { useDispatch, useSelector } from "react-redux";
 import { decrementar, incrementar } from "./store/contador";
 import { close, open } from "./store/modal";
+import { useState } from "react";
+import { fetchToken } from "./store/login";
 
 function App() {
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+
   const state = useSelector((state) => state);
   const dispatch = useDispatch();
+
+  function onSubmit(e) {
+    e.preventDefault();
+    dispatch(fetchToken({ username, password }));
+  }
 
   console.log(state);
   return (
@@ -18,6 +28,38 @@ function App() {
       <button onClick={() => dispatch(open())}>open</button>
       <span> </span>
       <button onClick={() => dispatch(close())}>close</button>
+
+      <br />
+      <br />
+      <br />
+
+      <form onSubmit={onSubmit}>
+        <label style={{ display: "block" }} htmlFor="username">
+          Usuario
+        </label>
+        <input
+          type="text"
+          id="username"
+          value={username}
+          onChange={({ target }) => setUsername(target.value)}
+        />
+        <br />
+        <br />
+        <label style={{ display: "block" }} htmlFor="password">
+          senha
+        </label>
+        <input
+          type="password"
+          id="password"
+          value={password}
+          onChange={({ target }) => setPassword(target.value)}
+        />
+        <br />
+        <br />
+        <button>Enviar</button>
+      </form>
+      <p>{state.login.data?.message}</p>
+      {JSON.stringify(state.login)}
     </>
   );
 }

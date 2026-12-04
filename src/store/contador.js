@@ -8,7 +8,8 @@ const slice = createSlice({
         total: 0
     },
     reducers: {
-        incrementar(state) {
+        incrementar(state, action) {
+            console.log(action)
             state.total++
         },
         decrementar(state) {
