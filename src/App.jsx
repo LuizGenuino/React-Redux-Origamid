@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from "react-redux";
-import { decrementar, incrementar } from "./store/contador";
+import { decrementar, incrementar, somar } from "./store/contador";
 import { close, open } from "./store/modal";
 import { useState } from "react";
 import { loginAsync } from "./store/login";
@@ -26,6 +26,8 @@ function App() {
       <span> </span>
       <button onClick={() => dispatch(incrementar())}>Add</button>
       <span> </span>
+      <button onClick={() => dispatch(somar(5))}>Somar</button>
+      <br></br><br></br>
       <button onClick={() => dispatch(open())}>open</button>
       <span> </span>
       <button onClick={() => dispatch(close())}>close</button>

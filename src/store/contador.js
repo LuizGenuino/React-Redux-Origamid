@@ -14,11 +14,15 @@ const slice = createSlice({
         },
         decrementar(state) {
             state.total--
+        },
+        somar: {
+           reducer: (state, action) => state + action.payload,
+           prepare: (payload) => ({payload, meta: 'local'})
         }
     }
 })
 
-export const { incrementar, decrementar } = slice.actions
+export const { incrementar, decrementar, somar } = slice.actions
 export default slice.reducer
 
 // // ---> Forma antiga de Fazer
