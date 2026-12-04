@@ -1,17 +1,38 @@
-import { createAction } from "@reduxjs/toolkit";
+import { createAction, createSlice } from "@reduxjs/toolkit";
 
-export const incrementar = createAction('INCREMENTAR')
-export const decrementar = createAction('DECREMENTAR')
 
-function contador(state = 0, action) {
+// Forma atual
+const slice = createSlice({
+    name: 'contador',
+    initialState: {
+        total: 0
+    },
+    reducers: {
+        incrementar(state) {
+            state.total++
+        },
+        decrementar(state) {
+            state.total--
+        }
+    }
+})
+
+export const { incrementar, decrementar } = slice.actions
+export default slice.reducer
+
+// // ---> Forma antiga de Fazer
+export const incrementar1 = createAction('INCREMENTAR')
+export const decrementar1 = createAction('DECREMENTAR')
+
+export function contador(state = 0, action) {
     switch (action.type) {
-        case incrementar.type:
+        case incrementar1.type:
             return state + 1;
-        case decrementar.type:
+        case decrementar1.type:
             return state - 1;
         default:
             return state;
     }
 }
 
-export default contador
+
