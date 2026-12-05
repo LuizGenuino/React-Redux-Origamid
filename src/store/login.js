@@ -1,9 +1,35 @@
 import { combineReducers, createSlice } from "@reduxjs/toolkit";
 import createAsyncSlice from "./helper/createAsyncSlice";
+import getLocalStorage from "./helper/getLocalStorage";
 
 // função adaptada
 const token = createAsyncSlice({
     name: 'token',
+    initialState: {
+        data: {
+            token: getLocalStorage('token', null)
+        }
+    },
+    reducers: {
+        fetchSuccess: {
+            reducer(state, action) {
+                state.loading = false
+                state.data = action.payload
+                state.error = null
+            },
+            prepare(payload) {
+                return {
+                    payload,
+                    meta: {
+                        localStorage: {
+                            key: 'token',
+                            value: payload.token
+                        }
+                    }
+                }
+            }
+        }
+    },
     fetchConfig: (payload) => ({
         url: 'https://dogsapi.origamid.dev/json/jwt-auth/v1/token',
         options: {
@@ -46,6 +72,11 @@ export const loginAsync = (user) => async (dispatch) => {
     } catch (error) {
         console.error(error)
     }
+}
+
+export const autoLogin = () => async (dispatch, getState) => {
+    const token = getState()?.login?.token?.data?.token
+    if(token) await dispatch(fetchAsyncUser(token))
 }
 
 

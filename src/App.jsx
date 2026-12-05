@@ -1,8 +1,8 @@
 import { useDispatch, useSelector } from "react-redux";
 import { decrementar, incrementar, somar } from "./store/contador";
 import { close, open } from "./store/modal";
-import { useState } from "react";
-import { loginAsync } from "./store/login";
+import { useEffect, useState } from "react";
+import { autoLogin, loginAsync } from "./store/login";
 
 function App() {
   const [username, setUsername] = useState("");
@@ -16,6 +16,10 @@ function App() {
     // dispatch(login({ username, password }));
     dispatch(loginAsync({ username, password }));
   }
+
+  useEffect(() => {
+    dispatch(autoLogin())
+  }, [dispatch])
 
   console.log(state);
   return (
@@ -35,7 +39,7 @@ function App() {
       <br />
       <br />
       <br />
-
+    {state?.login?.user?.data?.id && <p>Usuario Logado: {state.login.user.data.email}</p>}
       <form onSubmit={onSubmit}>
         <label style={{ display: "block" }} htmlFor="username">
           Usuario

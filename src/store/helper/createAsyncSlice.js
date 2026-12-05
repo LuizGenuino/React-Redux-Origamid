@@ -22,9 +22,9 @@ const createAsyncSlice = (config) => {
                 state.loading = true
             },
             fetchSuccess(state, action) {
-                state.loading = false,
-                    state.data = action.payload,
-                    state.error = null
+                state.loading = false
+                state.data = action.payload
+                state.error = null
             },
             fetchError(state, action) {
                 state.loading = false,
