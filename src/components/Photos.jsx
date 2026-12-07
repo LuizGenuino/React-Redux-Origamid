@@ -1,23 +1,22 @@
-import { useEffect } from "react"
-import { useDispatch, useSelector } from "react-redux"
-import { fetchPhotos } from "../store/photos"
-import PhotosContent from "./PhotosContent"
+import { useEffect } from "react";
+import { useDispatch } from "react-redux";
+import { loadNewPhotos } from "../store/photos";
+import PhotosContent from "./PhotosContent";
+import PhotosLoadMore from "./PhotosLoadMore";
 
 const Photos = () => {
+  const dispatch = useDispatch();
 
-    const dispatch = useDispatch()
-
-    const {data} = useSelector(state => state.photos)
-
-    useEffect(() => {
-        dispatch(fetchPhotos())
-    }, [dispatch])
+  useEffect(() => {
+    dispatch(loadNewPhotos(1));
+  }, [dispatch]);
 
   return (
     <section>
-        {data && <PhotosContent />}
+      <PhotosContent />
+      <PhotosLoadMore />
     </section>
-  )
-}
+  );
+};
 
-export default Photos
+export default Photos;

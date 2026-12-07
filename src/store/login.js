@@ -1,6 +1,7 @@
 import { combineReducers, createSlice } from "@reduxjs/toolkit";
 import createAsyncSlice from "./helper/createAsyncSlice";
 import getLocalStorage from "./helper/getLocalStorage";
+import { removePhotos } from "./photos";
 
 // função adaptada
 const token = createAsyncSlice({
@@ -96,6 +97,7 @@ export const autoLogin = () => async (dispatch, getState) => {
 export const userLogout = () => (dispatch) => {
     dispatch(removeUser())
     dispatch(removeToken())
+    dispatch(removePhotos())
     window.localStorage.removeItem('token')
 }
 
