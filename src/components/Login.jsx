@@ -14,7 +14,7 @@ const Login = () => {
     dispatch(loginAsync({ username, password }));
   }
   return (
-    <form onSubmit={onSubmit}>
+    <form onSubmit={onSubmit} className="anime">
       <label
         style={{ display: "block" }}
         className={styles.label}
