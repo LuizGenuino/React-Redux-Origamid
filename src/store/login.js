@@ -28,7 +28,11 @@ const token = createAsyncSlice({
                     }
                 }
             }
+        },
+        removeToken(state) {
+            state.data = null
         }
+
     },
     fetchConfig: (payload) => ({
         url: 'https://dogsapi.origamid.dev/json/jwt-auth/v1/token',
@@ -44,6 +48,12 @@ const token = createAsyncSlice({
 
 const user = createAsyncSlice({
     name: 'user',
+    reducers: {
+        removeUser(state) {
+            state.data = null
+        }
+
+    },
     fetchConfig: (payload) => ({
         url: 'https://dogsapi.origamid.dev/json/api/user',
         options: {
@@ -59,6 +69,9 @@ const reducer = combineReducers({ token: token.reducer, user: user.reducer })
 
 export const fetchAsyncToken = token.asyncAction
 export const fetchAsyncUser = user.asyncAction
+
+const { removeToken } = token.actions
+const { removeUser } = user.actions
 
 export default reducer
 
@@ -76,9 +89,15 @@ export const loginAsync = (user) => async (dispatch) => {
 
 export const autoLogin = () => async (dispatch, getState) => {
     const token = getState()?.login?.token?.data?.token
-    if(token) await dispatch(fetchAsyncUser(token))
+    if (token) await dispatch(fetchAsyncUser(token))
 }
 
+
+export const userLogout = () => (dispatch) => {
+    dispatch(removeUser())
+    dispatch(removeToken())
+    window.localStorage.removeItem('token')
+}
 
 // versão manual
 const slice = createSlice({
