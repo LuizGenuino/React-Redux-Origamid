@@ -1,61 +1,38 @@
-import { useEffect, useState } from "react";
-import { autoLogin } from "./store/login";
-import { useDispatch } from "react-redux";
-import { Header } from "./components/Header";
-import Content from "./components/Content";
-import "./App.css";
-import { adicionarDatas } from "./store/date";
-import PhotosCache from "./components/PhotosCache";
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import './App.css'
+import Footer from "./components/Footer"
+import Header from "./components/Header"
+import Home from "./pages/Home"
+import Login from "./pages/Auth/Auth"
+import { UserStorage } from "./contexts/UserContext"
+import User from "./pages/User/User"
+import ProtectedRouter from "./helpers/ProtectedRouter"
+import Photo from "./pages/Photo"
+import UserProfile from "./pages/UserProfile"
+import NotFound from "./pages/NotFound"
 
-function App() {
-  const [partida, setPartida] = useState("");
-  const [retorno, setRetorno] = useState("");
-  const [toggle, setToggle] = useState(true);
+const App = () => {
 
-  const dispatch = useDispatch();
-
-  useEffect(() => {
-    dispatch(autoLogin());
-  }, [dispatch]);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    dispatch(adicionarDatas({ partida, retorno }));
-  };
-
-  return (
-    <div className="container">
-      <Header />
-      <Content />
-      <br />
-      <br />
-      <h1>Redux in Forms</h1>
-      <form onSubmit={handleSubmit}>
-        <label htmlFor="partida">Partida</label>
-        <input
-          type="date"
-          id="partida"
-          value={partida}
-          onChange={({ target }) => setPartida(target.value)}
-        />
-        <br />
-        <br />
-        <label htmlFor="retorno">Retorno</label>
-        <input
-          type="date"
-          id="retorno"
-          value={retorno}
-          onChange={({ target }) => setRetorno(target.value)}
-        />
-        <button>Enviar</button>
-      </form>
-      <br />
-      <br />
-      <h1>Redux in Manual Cache</h1>
-      <button onClick={() => setToggle(!toggle)}>Toggle</button>
-      {toggle && <PhotosCache />}
-    </div>
-  );
+    return (
+        <div className="app">
+            <BrowserRouter>
+                <UserStorage>
+                    <Header />
+                    <main className="appBody">
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="login/*" element={<Login />} />
+                        <Route path="conta/*" element={<ProtectedRouter><User /></ProtectedRouter>} />
+                        <Route path="foto/:id" element={<Photo />} />
+                        <Route path="perfil/:user" element={<UserProfile />} />
+                        <Route path="*" element={<NotFound />} />
+                    </Routes>
+                    </main>
+                    <Footer />
+                </UserStorage>
+            </BrowserRouter>
+        </div>
+    )
 }
 
-export default App;
+export default App

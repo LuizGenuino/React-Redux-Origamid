@@ -1,33 +1,37 @@
 .header {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: .5rem;
-    margin-bottom: 2rem;
+    box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+    background: white;
+    top: 0;
 }
 
-.title {
-    font-size: 1rem;
-    margin: 0px;
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 4rem;
+}
+
+.logo {
+    padding: 0.5rem 0;
 }
 
 .login {
-    cursor: pointer;
-    padding: 0px;
-    margin: 0px;
-    display: block;
-    background: white;
-    width: 8px;
-    height: 8px;
-    border: 2px solid;
-    box-sizing: border-box;
-    border-radius: 50%;
+    color: #333;
+    display: flex;
+    align-items: center;
 }
 
-.login.loading {
-    background-color: orange;
-}
-
-.login.loaded {
-    background: greenyellow;
+.login::after {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 17px;
+    background: url('../assets/usuario.svg') no-repeat center center;
+    margin-left: 0.5rem;
+    position: relative;
+    top: -1px;
+    color: #333;
 }

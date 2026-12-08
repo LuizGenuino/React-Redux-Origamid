@@ -1,22 +1,26 @@
-import { useDispatch, useSelector } from "react-redux";
-import styles from "./Header.module.css";
-import { userLogout } from "../store/login";
+import React, { useContext } from 'react'
+import styles from './Header.module.css'
+import { Link } from 'react-router-dom'
+import Dogs from '../assets/dogs.svg?react';
+import { UserContext } from '../contexts/UserContext';
 
-export const Header = () => {
-  const { user, token } = useSelector((state) => state.login);
-  const loading = token.loading || user.loading;
-  const dispatch = useDispatch()
+const Header = () => {
+    const context = useContext(UserContext)
+    return (
+        <header className={styles.header}>
+            <nav className={`${styles.nav} container`}>
+                <Link className={styles.logo} to="/" aria-label='Dogs - Home'><Dogs /></Link>
 
-  return (
-    <header className={styles.header}>
-      <h1 className={styles.title}>Mini Dogs</h1>
-      <button
-      onClick={() => dispatch(userLogout())}
-        className={`${styles.login} 
-        ${loading ? styles.loading : ""}
-         ${user.data ? styles.loaded : ""}
-        `}
-      ></button>
-    </header>
-  );
-};
+                {context.data && context.data.email ? (
+                    <Link className={styles.login} to="/conta">{context.data.nome}</Link>
+                ) : (
+
+                    <Link className={styles.login} to="/login">Login / Criar</Link>
+                )}
+
+            </nav>
+        </header>
+    )
+}
+
+export default Header
