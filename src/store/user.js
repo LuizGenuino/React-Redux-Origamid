@@ -1,0 +1,18 @@
+import { TOKEN_POST, USER_GET } from "../../api";
+import createAsyncSlice from "./helpers/createAsyncSlice";
+import { fetchToken } from "./token";
+
+const slice = createAsyncSlice({
+    name: 'user',
+    fetchConfig: (token) => USER_GET(token)
+})
+
+export const fetchUser = slice.asyncAction
+
+export default slice.reducer
+
+export const userLogin = (user) => async (dispatch) => {
+    const { payload } = await dispatch(fetchToken(user))
+    if (!payload.token) throw new Error('Erro no Login')
+    await dispatch(fetchUser(payload.token))
+}
