@@ -1,36 +1,38 @@
-import React, { useEffect } from 'react'
-import styles from './Photo.module.css'
-import { useParams } from 'react-router-dom'
-import useFetch from '../hooks/useFetch'
-import { PHOTO_GET } from '../../api'
-import Error from '../helpers/Error'
-import Loading from '../helpers/Loading'
-import PhotoContent from '../components/Photo/PhotoContent'
-import Head from '../helpers/Head'
-
+import React, { useEffect } from "react";
+import { useParams } from "react-router-dom";
+import Error from "../helpers/Error";
+import Loading from "../helpers/Loading";
+import PhotoContent from "../components/Photo/PhotoContent";
+import Head from "../helpers/Head";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchPhoto } from "../store/photo";
 
 const Photo = () => {
-    const { id } = useParams()
-    const { data, loading, error, request } = useFetch()
+  const { id } = useParams();
+  // const { data, loading, error, request } = useFetch()
 
-    useEffect(() => {
-        const { url, options } = PHOTO_GET(id)
-        request(url, options)
+  const { data, loading, error } = useSelector((state) => state.photo);
 
-    }, [id])
+  const dispatch = useDispatch();
 
-    if (error) return <Error error={error} />
-    if (loading) return <Loading />
-    if (data) {
-        return (
-            <section className='container mainContainer'>
-            <Head  title={data.photo.title} description=""/>
-                <PhotoContent data={data} single/>
-            </section>
-        )
-    }
+  useEffect(() => {
+    // const { url, options } = PHOTO_GET(id)
+    // request(url, options)
+    dispatch(fetchPhoto(id));
+  }, [id, dispatch]);
 
-    return null
-}
+  if (error) return <Error error={error} />;
+  if (loading) return <Loading />;
+  if (data) {
+    return (
+      <section className="container mainContainer">
+        <Head title={data.photo.title} description="" />
+        <PhotoContent single />
+      </section>
+    );
+  }
 
-export default Photo
+  return null;
+};
+
+export default Photo;
