@@ -15,6 +15,8 @@ const createAsyncSlice = (config) => {
             loading: false,
             data: null,
             error: null,
+            lastUpdate: 0,
+            cache: 10000,
             ...config.initialState
         },
         reducers: {
@@ -31,19 +33,27 @@ const createAsyncSlice = (config) => {
                     state.data = null,
                     state.error = action.payload
             },
+            updateTime(state, actions) {
+                state.lastUpdate = actions.payload
+            },
             ...config.reducers
         }
     })
 
 
-    const { fetchStarted, fetchSuccess, fetchError } = slice.actions
+    const { fetchStarted, fetchSuccess, fetchError, updateTime } = slice.actions
 
-    const asyncAction = (payload) => async (dispatch) => {
+    const asyncAction = (payload) => async (dispatch, getState) => {
+        console.log(slice.name)
+        const {lastUpdate, cache} = getState()[slice.name]
+        console.log(lastUpdate)
+        if(lastUpdate > Date.now() - cache) return
         try {
             dispatch(fetchStarted())
             const { url, options } = config.fetchConfig(payload)
             const response = await fetch(url, options)
             const data = await response.json()
+            dispatch(updateTime(Date.now()))
             return dispatch(fetchSuccess(data))
         } catch (error) {
             return dispatch(fetchError(error.message))
