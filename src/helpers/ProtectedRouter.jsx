@@ -1,19 +1,30 @@
-import React, { useContext } from 'react'
-import { UserContext } from '../contexts/UserContext'
-import { Navigate } from 'react-router-dom'
+// import React, { useContext } from "react";
+// import { UserContext } from "../contexts/UserContext";
+import { Navigate } from "react-router-dom";
+import { useSelector } from "react-redux";
 
 const ProtectedRouter = ({ children }) => {
-    const { login } = useContext(UserContext)
+  // const { login } = useContext(UserContext)
 
-    if (login === true) {
-        return children
-    }
+  const { data } = useSelector((state) => state.user);
 
-    if (login === false) {
-        return <Navigate to='/login' />
-    }
+  if (data) {
+    return children;
+  }
 
-    return <></>
-}
+  if (!data) {
+    return <Navigate to="/login" />;
+  }
 
-export default ProtectedRouter
+//   if (login === true) {
+//     return children;
+//   }
+
+//   if (login === false) {
+//     return <Navigate to="/login" />;
+//   }
+
+  return <></>;
+};
+
+export default ProtectedRouter;

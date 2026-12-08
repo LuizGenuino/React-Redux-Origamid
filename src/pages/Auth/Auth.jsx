@@ -1,34 +1,38 @@
-import React, { useContext } from 'react'
-import { Navigate, Route, Routes } from 'react-router-dom'
-import Login from './Login'
-import Register from './Register'
-import ForgotPass from './ForgotPass'
-import ResetPass from './ResetPass'
-import { UserContext } from '../../contexts/UserContext'
-import styles from './Auth.module.css'
-import NotFound from '../NotFound'
-
+import { Navigate, Route, Routes } from "react-router-dom";
+import Login from "./Login";
+import Register from "./Register";
+import ForgotPass from "./ForgotPass";
+import ResetPass from "./ResetPass";
+import styles from "./Auth.module.css";
+import NotFound from "../NotFound";
+import { useSelector } from "react-redux";
 
 const Auth = () => {
-    const context = useContext(UserContext)
+  // const context = useContext(UserContext)
+  const { data } = useSelector((state) => state.user);
 
-    if (context && context.login) {
-        return <Navigate to="/conta" />
-    }
+  // if (context && context.login) {
+  //     return <Navigate to="/conta" />
+  // }
+  console.log(data);
 
-    return (
-        <section className={styles.auth}>
-            <div className={styles.forms}>
-                <Routes>
-                    <Route path='/' element={<Login />} />
-                    <Route path='registrar' element={<Register />} />
-                    <Route path='esqueci' element={<ForgotPass />} />
-                    <Route path='resetar' element={<ResetPass />} />
-                    <Route path="*" element={<NotFound />} />
-                </Routes>
-            </div>
-        </section >
-    )
-}
+  if (data) {
+    return <Navigate to="/conta" />;
+  }
 
-export default Auth
+  return (
+    <section className={styles.auth}>
+      <div className={styles.forms}>
+        <Routes>
+          <Route path="/" element={<Login />} />
+          <Route path="registrar" element={<Register />} />
+          <Route path="esqueci" element={<ForgotPass />} />
+          <Route path="resetar" element={<ResetPass />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </div>
+    </section>
+  );
+};
+
+export default Auth;
