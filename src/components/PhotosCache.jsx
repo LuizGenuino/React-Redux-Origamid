@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchPhotos } from "../store/photosCache";
+import { fetchPhotos, fetOverFiveKg } from "../store/photosCache";
+
 
 const PhotosCache = () => {
-  const { data } = useSelector((state) => state.photosCache);
+  const data = useSelector(fetOverFiveKg);
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -15,7 +16,7 @@ const PhotosCache = () => {
   return (
     <div>
       {data.map((foto) => (
-        <li key={foto.id}>{foto.title}</li>
+        <li key={foto.id}>{foto.title} - {foto.peso}</li>
       ))}
     </div>
   );
