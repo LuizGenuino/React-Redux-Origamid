@@ -16,6 +16,7 @@ export const fetchUser = slice.asyncAction
 export const userLogin = (user) => async (dispatch) => {
     const { payload } = await dispatch(fetchToken(user))
     if (!payload.token) throw new Error('Erro no Login')
+    window.localStorage.setItem('token', payload.token)
     await dispatch(fetchUser(payload.token))
 }
 
