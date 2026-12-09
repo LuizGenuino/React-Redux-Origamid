@@ -27,9 +27,14 @@ const createAsyncSlice = (config) => {
                 state.error = null
             },
             fetchError(state, action) {
-                state.loading = false,
-                    state.data = null,
-                    state.error = action.payload
+                state.loading = false
+                state.data = null
+                state.error = action.payload
+            },
+            resetState(state) {
+                state.loading = false
+                state.data = null
+                state.error = null
             },
             ...config.reducers
         }
@@ -44,7 +49,7 @@ const createAsyncSlice = (config) => {
             const { url, options } = config.fetchConfig(payload)
             const response = await fetch(url, options)
             const data = await response.json()
-            if(!response.ok) throw new Error(data.message)
+            if (!response.ok) throw new Error(data.message)
             return dispatch(fetchSuccess(data))
         } catch (error) {
             return dispatch(fetchError(error.message))

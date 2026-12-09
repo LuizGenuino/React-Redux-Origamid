@@ -6,6 +6,8 @@ const slice = createAsyncSlice({
     fetchConfig: (user) => TOKEN_POST(user)
 })
 
+// renomeia a função resetState para resetTokenState
+export const {resetState: resetTokenState} = slice.actions
 export const fetchToken = slice.asyncAction
 
 export default slice.reducer
