@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect } from "react";
 import FeedModal from "./FeedModal";
 import FeedPhotos from "./FeedPhotos";
 import { useDispatch, useSelector } from "react-redux";
@@ -7,13 +7,13 @@ import Loading from "../../helpers/Loading";
 import Error from "../../helpers/Error";
 
 const Feed = ({ user }) => {
-  const [modalPhoto, setModalPhoto] = useState(null);
+  //   const [modalPhoto, setModalPhoto] = useState(null);
   // const [pages, setPages] = useState([1])
   // const [infinite, setInfinite] = useState(true)
 
-  const { infinite, loading, list, error } = useSelector(state => state.feed);
+  const { infinite, loading, list, error } = useSelector((state) => state.feed);
 
-  console.log(infinite)
+  console.log(infinite);
 
   const dispatch = useDispatch();
 
@@ -50,15 +50,13 @@ const Feed = ({ user }) => {
 
   return (
     <div>
-      {modalPhoto && (
-        <FeedModal photo={modalPhoto} setModalPhoto={setModalPhoto} />
-      )}
+      <FeedModal />
 
       {loading && <Loading />}
 
       {error && <Error error={error} />}
 
-      {list.length > 0 && <FeedPhotos setModalPhoto={setModalPhoto} />}
+      {list.length > 0 && <FeedPhotos />}
 
       {!infinite && !user && (
         <p

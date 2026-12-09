@@ -4,21 +4,26 @@ import Error from "../../helpers/Error";
 import Loading from "../../helpers/Loading";
 import PhotoContent from "../Photo/PhotoContent";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchPhoto } from "../../store/photo";
+import { closeModal } from "../../store/ui";
 
-const FeedModal = ({ photo, setModalPhoto }) => {
+// const FeedModal = ({ photo, setModalPhoto }) => {
+const FeedModal = () => {
   // const { data, loading, error, request } = useFetch()
 
   const { data, loading, error } = useSelector((state) => state.photo);
+  const { modal } = useSelector((state) => state.ui);
 
-  const dispatch = useDispatch();
+  const dispatch = useDispatch()
+
+  //   useEffect(() => {
+  //     if (!photo.id) return;
+  //     const { url, options } = PHOTO_GET(photo.id);
+  //     request(url, options);
+  //   }, [photo]);
 
   useEffect(() => {
-    if (!photo.id) return;
-    // const { url, options } = PHOTO_GET(photo.id);
-    // request(url, options);
-    dispatch(fetchPhoto(photo.id));
-  }, [photo, dispatch]);
+    dispatch(closeModal())
+  }, [dispatch])
 
   const handleOutsideClick = (e) => {
     // e.target ---> elemento especifico clicado dentro do elemento pai (que chama a função)
@@ -26,9 +31,12 @@ const FeedModal = ({ photo, setModalPhoto }) => {
 
     if (e.target === e.currentTarget) {
       // o clique foi no elemento pai (e não nos filhos)
-      setModalPhoto(null);
+      //   setModalPhoto(null);
+      dispatch(closeModal())
     }
   };
+
+  if (!modal) return null;
 
   return (
     <div className={styles.modal} onClick={handleOutsideClick}>
