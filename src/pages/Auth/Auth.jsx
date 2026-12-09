@@ -14,7 +14,6 @@ const Auth = () => {
   // if (context && context.login) {
   //     return <Navigate to="/conta" />
   // }
-  console.log(data);
 
   if (data) {
     return <Navigate to="/conta" />;

@@ -4,7 +4,7 @@ import Footer from "./components/Footer"
 import Header from "./components/Header"
 import Home from "./pages/Home"
 import Login from "./pages/Auth/Auth"
-import { UserStorage } from "./contexts/UserContext"
+// import { UserStorage } from "./contexts/UserContext"
 import User from "./pages/User/User"
 import ProtectedRouter from "./helpers/ProtectedRouter"
 import Photo from "./pages/Photo"
@@ -16,7 +16,7 @@ const App = () => {
     return (
         <div className="app">
             <BrowserRouter>
-                <UserStorage>
+                {/* <UserStorage> */}
                     <Header />
                     <main className="appBody">
                     <Routes>
@@ -29,7 +29,7 @@ const App = () => {
                     </Routes>
                     </main>
                     <Footer />
-                </UserStorage>
+                {/* </UserStorage> */}
             </BrowserRouter>
         </div>
     )
