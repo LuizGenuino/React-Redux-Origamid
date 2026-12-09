@@ -4,11 +4,11 @@ import { loadNewPhotos } from "../store/photos";
 import Loading from "./Helpers/Loading";
 
 const PhotosLoadMore = () => {
-    const dispetch = useDispatch()
+    const dispatch = useDispatch()
     const {pages, infinite, loading} = useSelector(state => state.photos)
 
     function handleClick(){
-        dispetch(loadNewPhotos(pages + 1))
+        dispatch(loadNewPhotos(pages + 1))
     }
 
 

@@ -10,8 +10,17 @@ import ProtectedRouter from "./helpers/ProtectedRouter"
 import Photo from "./pages/Photo"
 import UserProfile from "./pages/UserProfile"
 import NotFound from "./pages/NotFound"
+import { useDispatch } from "react-redux"
+import { useEffect } from "react"
+import { autoLogin } from "./store/user"
 
 const App = () => {
+
+    const dispatch = useDispatch()
+
+    useEffect(() => {
+        dispatch(autoLogin())
+    }, [dispatch])
 
     return (
         <div className="app">

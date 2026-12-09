@@ -6,15 +6,17 @@ import ResetPass from "./ResetPass";
 import styles from "./Auth.module.css";
 import NotFound from "../NotFound";
 import { useSelector } from "react-redux";
+import Loading from "../../helpers/Loading";
 
 const Auth = () => {
   // const context = useContext(UserContext)
-  const { data } = useSelector((state) => state.user);
+  const { data, loading } = useSelector((state) => state.user);
 
   // if (context && context.login) {
   //     return <Navigate to="/conta" />
   // }
 
+  if(loading) return <Loading />
   if (data) {
     return <Navigate to="/conta" />;
   }

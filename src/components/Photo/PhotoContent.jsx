@@ -3,7 +3,7 @@ import styles from "./PhotoContent.module.css";
 import { Link } from "react-router-dom";
 import PhotoComments from "./PhotoComments";
 import PhotoDelete from "./PhotoDelete";
-import { UserContext } from "../../contexts/UserContext";
+// import { UserContext } from "../../contexts/UserContext";
 import Image from "../../helpers/Image";
 import { useSelector } from "react-redux";
 
@@ -11,7 +11,10 @@ import { useSelector } from "react-redux";
 const PhotoContent = ({ single }) => {
   const { data } = useSelector((state) => state.photo);
   const { photo, comments } = data;
-  const user = useContext(UserContext);
+
+  //   const user = useContext(UserContext);
+  const { user } = useSelector((state) => state);
+  
   return (
     <div className={`${styles.photo} ${single ? styles.single : ""}`}>
       <div className={styles.img}>

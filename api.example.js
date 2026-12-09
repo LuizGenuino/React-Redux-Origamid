@@ -27,7 +27,7 @@ const TOKEN_VALIDATE_POST = {
   endpoint: '/jwt-auth/v1/token/validate',
   method: 'POST',
   headers: {
-    Authorization: 'Bearer TOKEN_AQUI',
+    Authorization: 'Bearer ' + token,
   },
 };
 
@@ -35,7 +35,7 @@ const USER_GET = {
   endpoint: '/api/user',
   method: 'POST',
   headers: {
-    Authorization: 'Bearer TOKEN_AQUI',
+    Authorization: 'Bearer ' + token,
   },
 };
 

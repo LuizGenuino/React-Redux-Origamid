@@ -1,12 +1,16 @@
 import React, { useContext, useEffect, useRef, useState } from 'react'
-import { UserContext } from '../../contexts/UserContext'
+// import { UserContext } from '../../contexts/UserContext'
 import PhotoCommentsForm from './PhotoCommentsForm'
 import styles from './PhotoComments.module.css'
+import { useSelector } from 'react-redux'
 
 
 const PhotoComments = ({ id, comments, single }) => {
     const [commentsList, setCommentsList] = useState(() => comments)
-    const { login } = useContext(UserContext)
+
+    // const { login } = useContext(UserContext)
+    const {data} = useSelector(state => state.user)
+    
     const commentsSection = useRef(null)
 
     useEffect(() => {
@@ -21,7 +25,7 @@ const PhotoComments = ({ id, comments, single }) => {
                     <span>{comment.comment_content}</span>
                 </li>)}
             </ul>
-            {login && <PhotoCommentsForm id={id} setCommentsList={setCommentsList} single />}
+            {data && <PhotoCommentsForm id={id} setCommentsList={setCommentsList} single />}
         </>
     )
 }

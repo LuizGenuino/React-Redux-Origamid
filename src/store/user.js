@@ -8,7 +8,7 @@ const slice = createAsyncSlice({
 })
 
 // renomeia a função resetState para resetUserState
-export const {resetState: resetUserState} = slice.actions
+export const { resetState: resetUserState, fetchError } = slice.actions
 
 export const fetchUser = slice.asyncAction
 
@@ -16,14 +16,23 @@ export const fetchUser = slice.asyncAction
 export const userLogin = (user) => async (dispatch) => {
     const { payload } = await dispatch(fetchToken(user))
     if (!payload.token) throw new Error('Erro no Login')
-    window.localStorage.setItem('token', payload.token)
+    window.localStorage.setItem('dog@token', payload.token)
     await dispatch(fetchUser(payload.token))
 }
 
 export const userLogout = () => async (dispatch) => {
     dispatch(resetUserState())
     dispatch(resetTokenState())
-    window.localStorage.removeItem('token')
+    window.localStorage.removeItem('dog@token')
 }
 
+export const autoLogin = () => async (dispatch, getState) => {
+    const { token } = getState()
+    console.log()
+    if (!token.data || !token.data?.token) {
+        return
+    }
+    const {type} = await dispatch(fetchUser(token.data.token))
+    if(type === fetchError.type) dispatch(userLogout())
+}
 export default slice.reducer
